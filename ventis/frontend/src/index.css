@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg: #0f172a;
+    --bg-card: #1e293b;
+    --bg-card2: #273346;
+    --accent: #6366f1;
+    --accent-hover: #4f46e5;
+    --success: #10b981;
+    --danger: #ef4444;
+    --warning: #f59e0b;
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border: #334155;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 16px; }
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    min-height: 100dvh;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button { cursor: pointer; }
+  input, textarea, select { color: inherit; }
+}
+
+@layer utilities {
+  .btn-primary {
+    @apply bg-indigo-500 hover:bg-indigo-600 active:scale-95 text-white font-semibold rounded-2xl transition-all duration-150;
+    min-height: 48px;
+    padding: 0 1.5rem;
+  }
+  .btn-success {
+    @apply bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white font-semibold rounded-2xl transition-all duration-150;
+    min-height: 48px;
+    padding: 0 1.5rem;
+  }
+  .btn-danger {
+    @apply bg-red-500 hover:bg-red-600 active:scale-95 text-white font-semibold rounded-2xl transition-all duration-150;
+    min-height: 48px;
+    padding: 0 1.5rem;
+  }
+  .btn-ghost {
+    @apply bg-transparent hover:bg-slate-700 active:scale-95 text-slate-300 font-medium rounded-2xl transition-all duration-150;
+    min-height: 48px;
+    padding: 0 1.25rem;
+  }
+  .card {
+    @apply rounded-2xl border border-slate-700/50 bg-slate-800/80 p-4;
+  }
+  .input-base {
+    @apply w-full rounded-xl bg-slate-700/60 border border-slate-600 text-slate-100 placeholder-slate-400 px-4 py-3 outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition;
+    min-height: 48px;
+  }
+  .badge { @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold; }
+}
+
+/* Scrollbar thin */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+
+/* Page transitions */
+.page-enter { animation: fadeIn 0.2s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+/* PWA safe area */
+.bottom-nav { padding-bottom: env(safe-area-inset-bottom); }
